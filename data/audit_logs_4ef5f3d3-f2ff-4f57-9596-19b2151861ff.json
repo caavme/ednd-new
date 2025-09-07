@@ -1,0 +1,27 @@
+[
+  {
+    "id": "f6f0979e-f82d-47d2-8638-cd5a97e08621",
+    "campaign_id": "4ef5f3d3-f2ff-4f57-9596-19b2151861ff",
+    "player_id": "demo_player",
+    "action": "create_campaign",
+    "timestamp": "2025-09-07T04:25:08.975675",
+    "details": {
+      "name": "test"
+    },
+    "scene_id": null,
+    "character_id": null
+  },
+  {
+    "id": "43d9ad0c-aa02-4832-bc6f-1733401a7eb2",
+    "campaign_id": "4ef5f3d3-f2ff-4f57-9596-19b2151861ff",
+    "player_id": "demo_player",
+    "action": "create_character",
+    "timestamp": "2025-09-07T04:27:54.406856",
+    "details": {
+      "name": "test",
+      "character_id": "06ed8a29-3e16-4dad-8ffd-daa28bdf056e"
+    },
+    "scene_id": null,
+    "character_id": null
+  }
+]

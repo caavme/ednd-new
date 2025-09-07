@@ -1,0 +1,778 @@
+[
+  {
+    "id": "f2c49207-38f5-4faf-85b5-afe555d3cf3d",
+    "name": "test",
+    "description": "test",
+    "dm_id": "demo_player",
+    "characters": {},
+    "locations": {
+      "2ce01e04-65d7-4e74-8734-cab29b7db301": {
+        "id": "2ce01e04-65d7-4e74-8734-cab29b7db301",
+        "name": "The Prancing Pony",
+        "description": "A cozy tavern with warm lighting and the scent of hearty stew. The common room bustles with locals sharing tales and travelers seeking rest.",
+        "location_type": "tavern",
+        "connections": [],
+        "npcs": [],
+        "items": [],
+        "secrets": {},
+        "encounter_chance": 0.0
+      },
+      "1003ada6-c484-4b99-b971-48950ace3251": {
+        "id": "1003ada6-c484-4b99-b971-48950ace3251",
+        "name": "Whispering Woods",
+        "description": "Dense woodland where ancient trees tower overhead and mysterious sounds echo through the undergrowth.",
+        "location_type": "wilderness",
+        "connections": [
+          "2ce01e04-65d7-4e74-8734-cab29b7db301"
+        ],
+        "npcs": [],
+        "items": [],
+        "secrets": {},
+        "encounter_chance": 0.3
+      }
+    },
+    "quests": {
+      "f0f66e08-f993-4794-91f5-772a81109866": {
+        "id": "f0f66e08-f993-4794-91f5-772a81109866",
+        "title": "Missing Merchant",
+        "description": "A local merchant named Gareth hasn't returned from his trip to the Whispering Woods. His wife is worried and offering a reward for his safe return.",
+        "giver": "Innkeeper at The Prancing Pony",
+        "status": "active",
+        "objectives": [
+          "Find Gareth in the Whispering Woods",
+          "Ensure his safe return"
+        ],
+        "completed_objectives": [],
+        "rewards": {
+          "gold": 50,
+          "reputation": {
+            "local": 1
+          }
+        },
+        "notes": ""
+      }
+    },
+    "parties": {},
+    "scenes": {},
+    "current_date": "Day 1",
+    "world_events": [],
+    "global_flags": {},
+    "house_rules": {},
+    "content_rating": "PG-13",
+    "created_at": "2025-09-07T03:39:35.193012",
+    "last_played": "2025-09-07T03:39:35.193017",
+    "is_active": true
+  },
+  {
+    "id": "d225e998-abe1-41e4-ad8f-1dcab204c80d",
+    "name": "test",
+    "description": "test",
+    "dm_id": "demo_player",
+    "characters": {},
+    "locations": {
+      "ee6108bc-c950-4cf6-b315-6b71abedbe77": {
+        "id": "ee6108bc-c950-4cf6-b315-6b71abedbe77",
+        "name": "The Prancing Pony",
+        "description": "A cozy tavern with warm lighting and the scent of hearty stew. The common room bustles with locals sharing tales and travelers seeking rest.",
+        "location_type": "tavern",
+        "connections": [],
+        "npcs": [],
+        "items": [],
+        "secrets": {},
+        "encounter_chance": 0.0
+      },
+      "7eaf62bf-ec0c-4603-8e9d-03aaf06da006": {
+        "id": "7eaf62bf-ec0c-4603-8e9d-03aaf06da006",
+        "name": "Whispering Woods",
+        "description": "Dense woodland where ancient trees tower overhead and mysterious sounds echo through the undergrowth.",
+        "location_type": "wilderness",
+        "connections": [
+          "ee6108bc-c950-4cf6-b315-6b71abedbe77"
+        ],
+        "npcs": [],
+        "items": [],
+        "secrets": {},
+        "encounter_chance": 0.3
+      }
+    },
+    "quests": {
+      "82dbaa5d-8521-463e-8790-56f1bedfc6d6": {
+        "id": "82dbaa5d-8521-463e-8790-56f1bedfc6d6",
+        "title": "Missing Merchant",
+        "description": "A local merchant named Gareth hasn't returned from his trip to the Whispering Woods. His wife is worried and offering a reward for his safe return.",
+        "giver": "Innkeeper at The Prancing Pony",
+        "status": "active",
+        "objectives": [
+          "Find Gareth in the Whispering Woods",
+          "Ensure his safe return"
+        ],
+        "completed_objectives": [],
+        "rewards": {
+          "gold": 50,
+          "reputation": {
+            "local": 1
+          }
+        },
+        "notes": ""
+      }
+    },
+    "parties": {},
+    "scenes": {},
+    "current_date": "Day 1",
+    "world_events": [],
+    "global_flags": {},
+    "house_rules": {},
+    "content_rating": "PG-13",
+    "created_at": "2025-09-07T04:17:38.390460",
+    "last_played": "2025-09-07T04:17:38.390464",
+    "is_active": true
+  },
+  {
+    "id": "48ee94e9-0a73-4ba0-9066-b637a95bb1b4",
+    "name": "test",
+    "description": "test",
+    "dm_id": "demo_player",
+    "characters": {
+      "f24056f7-cb42-486b-b9e8-f054d7ca6e68": {
+        "id": "f24056f7-cb42-486b-b9e8-f054d7ca6e68",
+        "name": "test",
+        "race": "Race.HALFLING",
+        "character_class": "CharacterClass.FIGHTER",
+        "level": 1,
+        "stats": {
+          "strength": 10,
+          "dexterity": 10,
+          "constitution": 10,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 10
+        },
+        "max_hp": 10,
+        "current_hp": 10,
+        "armor_class": 10,
+        "speed": 30,
+        "background": "",
+        "alignment": "Neutral",
+        "personality": "",
+        "backstory": "",
+        "experience_points": 0,
+        "inspiration": false,
+        "death_saves_successes": 0,
+        "death_saves_failures": 0,
+        "inventory": [],
+        "abilities": [],
+        "conditions": [],
+        "known_information": "set()",
+        "secret_knowledge": {},
+        "player_id": "demo_player"
+      }
+    },
+    "locations": {
+      "2d7e2cde-06c9-4051-b5c9-28f80a21f090": {
+        "id": "2d7e2cde-06c9-4051-b5c9-28f80a21f090",
+        "name": "The Prancing Pony",
+        "description": "A cozy tavern with warm lighting and the scent of hearty stew. The common room bustles with locals sharing tales and travelers seeking rest.",
+        "location_type": "tavern",
+        "connections": [],
+        "npcs": [],
+        "items": [],
+        "secrets": {},
+        "encounter_chance": 0.0
+      },
+      "2cc8addf-0462-42ab-aea4-2ae7ee250d0e": {
+        "id": "2cc8addf-0462-42ab-aea4-2ae7ee250d0e",
+        "name": "Whispering Woods",
+        "description": "Dense woodland where ancient trees tower overhead and mysterious sounds echo through the undergrowth.",
+        "location_type": "wilderness",
+        "connections": [
+          "2d7e2cde-06c9-4051-b5c9-28f80a21f090"
+        ],
+        "npcs": [],
+        "items": [],
+        "secrets": {},
+        "encounter_chance": 0.3
+      }
+    },
+    "quests": {
+      "f19f509a-e263-4c8c-b3b0-f0acc1fca0fa": {
+        "id": "f19f509a-e263-4c8c-b3b0-f0acc1fca0fa",
+        "title": "Missing Merchant",
+        "description": "A local merchant named Gareth hasn't returned from his trip to the Whispering Woods. His wife is worried and offering a reward for his safe return.",
+        "giver": "Innkeeper at The Prancing Pony",
+        "status": "active",
+        "objectives": [
+          "Find Gareth in the Whispering Woods",
+          "Ensure his safe return"
+        ],
+        "completed_objectives": [],
+        "rewards": {
+          "gold": 50,
+          "reputation": {
+            "local": 1
+          }
+        },
+        "notes": ""
+      }
+    },
+    "parties": {},
+    "scenes": {
+      "f62ba29f-04c0-446e-bf4f-abf3be0e7723": {
+        "id": "f62ba29f-04c0-446e-bf4f-abf3be0e7723",
+        "campaign_id": "48ee94e9-0a73-4ba0-9066-b637a95bb1b4",
+        "name": "Main Adventure",
+        "description": "The main adventure scene where the party begins their journey.",
+        "scene_type": "SceneType.EXPLORATION",
+        "location_id": null,
+        "player_ids": "{'836aee06-1de4-4671-af18-d18ec20aa145'}",
+        "npc_ids": "set()",
+        "is_active": true,
+        "created_at": "2025-09-07 06:25:55.619269",
+        "last_activity": "2025-09-07 06:25:55.619272",
+        "turn_order": [],
+        "current_turn": 0,
+        "round_number": 1,
+        "scene_data": {}
+      },
+      "708d06ff-eebd-4e1c-a6c3-8eb5e2f5b714": {
+        "id": "708d06ff-eebd-4e1c-a6c3-8eb5e2f5b714",
+        "campaign_id": "48ee94e9-0a73-4ba0-9066-b637a95bb1b4",
+        "name": "Main Adventure",
+        "description": "The main adventure scene where the party begins their journey.",
+        "scene_type": "SceneType.EXPLORATION",
+        "location_id": null,
+        "player_ids": "{'836aee06-1de4-4671-af18-d18ec20aa145'}",
+        "npc_ids": "set()",
+        "is_active": true,
+        "created_at": "2025-09-07 06:26:09.101126",
+        "last_activity": "2025-09-07 06:26:09.101129",
+        "turn_order": [],
+        "current_turn": 0,
+        "round_number": 1,
+        "scene_data": {}
+      }
+    },
+    "current_date": "Day 1",
+    "world_events": [],
+    "global_flags": {},
+    "house_rules": {},
+    "content_rating": "PG-13",
+    "created_at": "2025-09-07T06:25:47.611257",
+    "last_played": "2025-09-07T06:25:47.611260",
+    "is_active": true
+  },
+  {
+    "id": "627d031e-f720-4d7a-80b4-4f59660c1eac",
+    "name": "test",
+    "description": "test",
+    "dm_id": "demo_player",
+    "characters": {
+      "788f58bd-f3cd-434c-a16f-c21168154442": {
+        "id": "788f58bd-f3cd-434c-a16f-c21168154442",
+        "name": "test",
+        "race": "Race.DWARF",
+        "character_class": "CharacterClass.DRUID",
+        "level": 1,
+        "stats": {
+          "strength": 10,
+          "dexterity": 10,
+          "constitution": 10,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 10
+        },
+        "max_hp": 10,
+        "current_hp": 10,
+        "armor_class": 10,
+        "speed": 30,
+        "background": "",
+        "alignment": "Neutral",
+        "personality": "",
+        "backstory": "",
+        "experience_points": 0,
+        "inspiration": false,
+        "death_saves_successes": 0,
+        "death_saves_failures": 0,
+        "inventory": [],
+        "abilities": [],
+        "conditions": [],
+        "known_information": "set()",
+        "secret_knowledge": {},
+        "player_id": "demo_player"
+      }
+    },
+    "locations": {
+      "a0b57dd5-e0cf-4c8a-97c3-2cd70e37245b": {
+        "id": "a0b57dd5-e0cf-4c8a-97c3-2cd70e37245b",
+        "name": "The Prancing Pony",
+        "description": "A cozy tavern with warm lighting and the scent of hearty stew. The common room bustles with locals sharing tales and travelers seeking rest.",
+        "location_type": "tavern",
+        "connections": [],
+        "npcs": [],
+        "items": [],
+        "secrets": {},
+        "encounter_chance": 0.0
+      },
+      "c0d6013b-81cf-49a6-a44f-e6e4789ec507": {
+        "id": "c0d6013b-81cf-49a6-a44f-e6e4789ec507",
+        "name": "Whispering Woods",
+        "description": "Dense woodland where ancient trees tower overhead and mysterious sounds echo through the undergrowth.",
+        "location_type": "wilderness",
+        "connections": [
+          "a0b57dd5-e0cf-4c8a-97c3-2cd70e37245b"
+        ],
+        "npcs": [],
+        "items": [],
+        "secrets": {},
+        "encounter_chance": 0.3
+      }
+    },
+    "quests": {
+      "b4c4442f-6600-4f74-a043-5405136fb52b": {
+        "id": "b4c4442f-6600-4f74-a043-5405136fb52b",
+        "title": "Missing Merchant",
+        "description": "A local merchant named Gareth hasn't returned from his trip to the Whispering Woods. His wife is worried and offering a reward for his safe return.",
+        "giver": "Innkeeper at The Prancing Pony",
+        "status": "active",
+        "objectives": [
+          "Find Gareth in the Whispering Woods",
+          "Ensure his safe return"
+        ],
+        "completed_objectives": [],
+        "rewards": {
+          "gold": 50,
+          "reputation": {
+            "local": 1
+          }
+        },
+        "notes": ""
+      }
+    },
+    "parties": {},
+    "scenes": {
+      "b7eef08d-ceb1-41ac-9111-16187f8e39e8": {
+        "id": "b7eef08d-ceb1-41ac-9111-16187f8e39e8",
+        "campaign_id": "627d031e-f720-4d7a-80b4-4f59660c1eac",
+        "name": "Main Adventure",
+        "description": "The main adventure scene where the party begins their journey.",
+        "scene_type": "SceneType.EXPLORATION",
+        "location_id": null,
+        "player_ids": "{'836aee06-1de4-4671-af18-d18ec20aa145'}",
+        "npc_ids": "set()",
+        "is_active": true,
+        "created_at": "2025-09-07 06:30:35.640305",
+        "last_activity": "2025-09-07 06:30:35.640307",
+        "turn_order": [],
+        "current_turn": 0,
+        "round_number": 1,
+        "scene_data": {}
+      },
+      "3732da4f-b179-4e06-ace2-5db0c6fe6e6c": {
+        "id": "3732da4f-b179-4e06-ace2-5db0c6fe6e6c",
+        "campaign_id": "627d031e-f720-4d7a-80b4-4f59660c1eac",
+        "name": "Main Adventure",
+        "description": "The main adventure scene where the party begins their journey.",
+        "scene_type": "SceneType.EXPLORATION",
+        "location_id": null,
+        "player_ids": "{'836aee06-1de4-4671-af18-d18ec20aa145'}",
+        "npc_ids": "set()",
+        "is_active": true,
+        "created_at": "2025-09-07 06:33:15.491503",
+        "last_activity": "2025-09-07 06:33:15.491506",
+        "turn_order": [],
+        "current_turn": 0,
+        "round_number": 1,
+        "scene_data": {}
+      }
+    },
+    "current_date": "Day 1",
+    "world_events": [],
+    "global_flags": {},
+    "house_rules": {},
+    "content_rating": "PG-13",
+    "created_at": "2025-09-07T06:30:27.273590",
+    "last_played": "2025-09-07T06:30:27.273592",
+    "is_active": true
+  },
+  {
+    "id": "c8e9ab90-e9f6-400b-b2f0-dd0686c5d56a",
+    "name": "test",
+    "description": "test",
+    "dm_id": "demo_player",
+    "characters": {
+      "7e1f49e3-4b36-4bda-9a65-7f28849c800c": {
+        "id": "7e1f49e3-4b36-4bda-9a65-7f28849c800c",
+        "name": "test",
+        "race": "Race.HUMAN",
+        "character_class": "CharacterClass.DRUID",
+        "level": 1,
+        "stats": {
+          "strength": 10,
+          "dexterity": 10,
+          "constitution": 10,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 10
+        },
+        "max_hp": 10,
+        "current_hp": 10,
+        "armor_class": 10,
+        "speed": 30,
+        "background": "",
+        "alignment": "Neutral",
+        "personality": "",
+        "backstory": "",
+        "experience_points": 0,
+        "inspiration": false,
+        "death_saves_successes": 0,
+        "death_saves_failures": 0,
+        "inventory": [],
+        "abilities": [],
+        "conditions": [],
+        "known_information": "set()",
+        "secret_knowledge": {},
+        "player_id": "demo_player"
+      }
+    },
+    "locations": {
+      "c28959e3-0300-42b9-b60c-c39a35345c7b": {
+        "id": "c28959e3-0300-42b9-b60c-c39a35345c7b",
+        "name": "The Prancing Pony",
+        "description": "A cozy tavern with warm lighting and the scent of hearty stew. The common room bustles with locals sharing tales and travelers seeking rest.",
+        "location_type": "tavern",
+        "connections": [],
+        "npcs": [],
+        "items": [],
+        "secrets": {},
+        "encounter_chance": 0.0
+      },
+      "ca8af882-0f62-4908-b407-994232c15fcb": {
+        "id": "ca8af882-0f62-4908-b407-994232c15fcb",
+        "name": "Whispering Woods",
+        "description": "Dense woodland where ancient trees tower overhead and mysterious sounds echo through the undergrowth.",
+        "location_type": "wilderness",
+        "connections": [
+          "c28959e3-0300-42b9-b60c-c39a35345c7b"
+        ],
+        "npcs": [],
+        "items": [],
+        "secrets": {},
+        "encounter_chance": 0.3
+      }
+    },
+    "quests": {
+      "da1d61ab-33aa-44c7-bb6d-fce396da961c": {
+        "id": "da1d61ab-33aa-44c7-bb6d-fce396da961c",
+        "title": "Missing Merchant",
+        "description": "A local merchant named Gareth hasn't returned from his trip to the Whispering Woods. His wife is worried and offering a reward for his safe return.",
+        "giver": "Innkeeper at The Prancing Pony",
+        "status": "active",
+        "objectives": [
+          "Find Gareth in the Whispering Woods",
+          "Ensure his safe return"
+        ],
+        "completed_objectives": [],
+        "rewards": {
+          "gold": 50,
+          "reputation": {
+            "local": 1
+          }
+        },
+        "notes": ""
+      }
+    },
+    "parties": {},
+    "scenes": {
+      "92ae9242-dd55-4506-a6d6-aa4000a92b59": {
+        "id": "92ae9242-dd55-4506-a6d6-aa4000a92b59",
+        "campaign_id": "c8e9ab90-e9f6-400b-b2f0-dd0686c5d56a",
+        "name": "Main Adventure",
+        "description": "The main adventure scene where the party begins their journey.",
+        "scene_type": "SceneType.EXPLORATION",
+        "location_id": null,
+        "player_ids": "{'836aee06-1de4-4671-af18-d18ec20aa145'}",
+        "npc_ids": "set()",
+        "is_active": true,
+        "created_at": "2025-09-07 06:34:10.455857",
+        "last_activity": "2025-09-07 06:34:10.455859",
+        "turn_order": [],
+        "current_turn": 0,
+        "round_number": 1,
+        "scene_data": {}
+      },
+      "744f6739-695e-45ad-8e52-b1f593ac24ce": {
+        "id": "744f6739-695e-45ad-8e52-b1f593ac24ce",
+        "campaign_id": "c8e9ab90-e9f6-400b-b2f0-dd0686c5d56a",
+        "name": "Main Adventure",
+        "description": "The main adventure scene where the party begins their journey.",
+        "scene_type": "SceneType.EXPLORATION",
+        "location_id": null,
+        "player_ids": "{'836aee06-1de4-4671-af18-d18ec20aa145'}",
+        "npc_ids": "set()",
+        "is_active": true,
+        "created_at": "2025-09-07 06:34:27.099965",
+        "last_activity": "2025-09-07 06:34:27.099967",
+        "turn_order": [],
+        "current_turn": 0,
+        "round_number": 1,
+        "scene_data": {}
+      }
+    },
+    "current_date": "Day 1",
+    "world_events": [],
+    "global_flags": {},
+    "house_rules": {},
+    "content_rating": "PG-13",
+    "created_at": "2025-09-07T06:34:01.992168",
+    "last_played": "2025-09-07T06:34:01.992171",
+    "is_active": true
+  },
+  {
+    "id": "942b0971-3292-4f08-b09e-e4a33e36984f",
+    "name": "test",
+    "description": "test",
+    "dm_id": "demo_player",
+    "characters": {
+      "77426700-7c71-48d9-ba54-d9d0bc0cb95e": {
+        "id": "77426700-7c71-48d9-ba54-d9d0bc0cb95e",
+        "name": "test",
+        "race": "Race.ELF",
+        "character_class": "CharacterClass.DRUID",
+        "level": 1,
+        "stats": {
+          "strength": 10,
+          "dexterity": 10,
+          "constitution": 10,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 10
+        },
+        "max_hp": 10,
+        "current_hp": 10,
+        "armor_class": 10,
+        "speed": 30,
+        "background": "",
+        "alignment": "Neutral",
+        "personality": "",
+        "backstory": "",
+        "experience_points": 0,
+        "inspiration": false,
+        "death_saves_successes": 0,
+        "death_saves_failures": 0,
+        "inventory": [],
+        "abilities": [],
+        "conditions": [],
+        "known_information": "set()",
+        "secret_knowledge": {},
+        "player_id": "demo_player"
+      }
+    },
+    "locations": {
+      "0b05d8ba-cb20-4ed5-a8b2-b57549b4690c": {
+        "id": "0b05d8ba-cb20-4ed5-a8b2-b57549b4690c",
+        "name": "The Prancing Pony",
+        "description": "A cozy tavern with warm lighting and the scent of hearty stew. The common room bustles with locals sharing tales and travelers seeking rest.",
+        "location_type": "tavern",
+        "connections": [],
+        "npcs": [],
+        "items": [],
+        "secrets": {},
+        "encounter_chance": 0.0
+      },
+      "8d06933f-b421-418c-975a-2ffedcc33207": {
+        "id": "8d06933f-b421-418c-975a-2ffedcc33207",
+        "name": "Whispering Woods",
+        "description": "Dense woodland where ancient trees tower overhead and mysterious sounds echo through the undergrowth.",
+        "location_type": "wilderness",
+        "connections": [
+          "0b05d8ba-cb20-4ed5-a8b2-b57549b4690c"
+        ],
+        "npcs": [],
+        "items": [],
+        "secrets": {},
+        "encounter_chance": 0.3
+      }
+    },
+    "quests": {
+      "bdc57ee5-b862-446c-b1cb-22d86f2762f5": {
+        "id": "bdc57ee5-b862-446c-b1cb-22d86f2762f5",
+        "title": "Missing Merchant",
+        "description": "A local merchant named Gareth hasn't returned from his trip to the Whispering Woods. His wife is worried and offering a reward for his safe return.",
+        "giver": "Innkeeper at The Prancing Pony",
+        "status": "active",
+        "objectives": [
+          "Find Gareth in the Whispering Woods",
+          "Ensure his safe return"
+        ],
+        "completed_objectives": [],
+        "rewards": {
+          "gold": 50,
+          "reputation": {
+            "local": 1
+          }
+        },
+        "notes": ""
+      }
+    },
+    "parties": {},
+    "scenes": {
+      "88c2d267-2b08-42e4-b35f-44b9c2cc61ca": {
+        "id": "88c2d267-2b08-42e4-b35f-44b9c2cc61ca",
+        "campaign_id": "942b0971-3292-4f08-b09e-e4a33e36984f",
+        "name": "Main Adventure",
+        "description": "The main adventure scene where the party begins their journey.",
+        "scene_type": "SceneType.EXPLORATION",
+        "location_id": null,
+        "player_ids": "{'836aee06-1de4-4671-af18-d18ec20aa145'}",
+        "npc_ids": "set()",
+        "is_active": true,
+        "created_at": "2025-09-07 06:40:26.409728",
+        "last_activity": "2025-09-07 06:40:26.409732",
+        "turn_order": [],
+        "current_turn": 0,
+        "round_number": 1,
+        "scene_data": {}
+      }
+    },
+    "current_date": "Day 1",
+    "world_events": [],
+    "global_flags": {},
+    "house_rules": {},
+    "content_rating": "PG-13",
+    "created_at": "2025-09-07T06:40:14.947645",
+    "last_played": "2025-09-07T06:40:14.947648",
+    "is_active": true
+  },
+  {
+    "id": "bf616772-7feb-4416-b6d0-681b44eb11fc",
+    "name": "test",
+    "description": "test",
+    "dm_id": "demo_player",
+    "characters": {
+      "014e6d91-ce05-4781-8e5f-3a0b7fbe111b": {
+        "id": "014e6d91-ce05-4781-8e5f-3a0b7fbe111b",
+        "name": "test",
+        "race": "Race.ELF",
+        "character_class": "CharacterClass.MONK",
+        "level": 1,
+        "stats": {
+          "strength": 10,
+          "dexterity": 10,
+          "constitution": 10,
+          "intelligence": 10,
+          "wisdom": 10,
+          "charisma": 10
+        },
+        "max_hp": 10,
+        "current_hp": 10,
+        "armor_class": 10,
+        "speed": 30,
+        "background": "",
+        "alignment": "Neutral",
+        "personality": "",
+        "backstory": "",
+        "experience_points": 0,
+        "inspiration": false,
+        "death_saves_successes": 0,
+        "death_saves_failures": 0,
+        "inventory": [],
+        "abilities": [],
+        "conditions": [],
+        "known_information": "set()",
+        "secret_knowledge": {},
+        "player_id": "demo_player"
+      }
+    },
+    "locations": {
+      "0133842c-f8cc-44b0-baa1-17e6204797f6": {
+        "id": "0133842c-f8cc-44b0-baa1-17e6204797f6",
+        "name": "The Prancing Pony",
+        "description": "A cozy tavern with warm lighting and the scent of hearty stew. The common room bustles with locals sharing tales and travelers seeking rest.",
+        "location_type": "tavern",
+        "connections": [],
+        "npcs": [],
+        "items": [],
+        "secrets": {},
+        "encounter_chance": 0.0
+      },
+      "2cc35a08-ddda-4a14-a58e-66c910838767": {
+        "id": "2cc35a08-ddda-4a14-a58e-66c910838767",
+        "name": "Whispering Woods",
+        "description": "Dense woodland where ancient trees tower overhead and mysterious sounds echo through the undergrowth.",
+        "location_type": "wilderness",
+        "connections": [
+          "0133842c-f8cc-44b0-baa1-17e6204797f6"
+        ],
+        "npcs": [],
+        "items": [],
+        "secrets": {},
+        "encounter_chance": 0.3
+      }
+    },
+    "quests": {
+      "1401fcf3-ea7f-42f3-bad9-b246b61f6dca": {
+        "id": "1401fcf3-ea7f-42f3-bad9-b246b61f6dca",
+        "title": "Missing Merchant",
+        "description": "A local merchant named Gareth hasn't returned from his trip to the Whispering Woods. His wife is worried and offering a reward for his safe return.",
+        "giver": "Innkeeper at The Prancing Pony",
+        "status": "active",
+        "objectives": [
+          "Find Gareth in the Whispering Woods",
+          "Ensure his safe return"
+        ],
+        "completed_objectives": [],
+        "rewards": {
+          "gold": 50,
+          "reputation": {
+            "local": 1
+          }
+        },
+        "notes": ""
+      }
+    },
+    "parties": {},
+    "scenes": {
+      "88f610e2-8e9c-48a6-b7e2-dc2e2882d1b7": {
+        "id": "88f610e2-8e9c-48a6-b7e2-dc2e2882d1b7",
+        "campaign_id": "bf616772-7feb-4416-b6d0-681b44eb11fc",
+        "name": "Main Adventure",
+        "description": "The main adventure scene where the party begins their journey.",
+        "scene_type": "SceneType.EXPLORATION",
+        "location_id": null,
+        "player_ids": "{'836aee06-1de4-4671-af18-d18ec20aa145'}",
+        "npc_ids": "set()",
+        "is_active": true,
+        "created_at": "2025-09-07 06:41:53.899162",
+        "last_activity": "2025-09-07 06:41:53.899166",
+        "turn_order": [],
+        "current_turn": 0,
+        "round_number": 1,
+        "scene_data": {}
+      },
+      "182034fd-7a09-4280-aba2-4469fcb1eea2": {
+        "id": "182034fd-7a09-4280-aba2-4469fcb1eea2",
+        "campaign_id": "bf616772-7feb-4416-b6d0-681b44eb11fc",
+        "name": "Main Adventure",
+        "description": "The main adventure scene where the party begins their journey.",
+        "scene_type": "SceneType.EXPLORATION",
+        "location_id": null,
+        "player_ids": "{'836aee06-1de4-4671-af18-d18ec20aa145'}",
+        "npc_ids": "set()",
+        "is_active": true,
+        "created_at": "2025-09-07 07:00:27.225766",
+        "last_activity": "2025-09-07 07:00:27.225768",
+        "turn_order": [],
+        "current_turn": 0,
+        "round_number": 1,
+        "scene_data": {}
+      }
+    },
+    "current_date": "Day 1",
+    "world_events": [],
+    "global_flags": {},
+    "house_rules": {},
+    "content_rating": "PG-13",
+    "created_at": "2025-09-07T06:41:45.305419",
+    "last_played": "2025-09-07T06:41:45.305421",
+    "is_active": true
+  }
+]

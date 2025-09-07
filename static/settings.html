@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI D&D Settings</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body class="has-sidebar">
+    <div class="container">
+        <div class="header">
+            <h1>🎲 AI D&D Settings</h1>
+            <p>Configure your AI-powered Dungeon Master experience</p>
+        </div>
+
+        <div class="status-message" id="statusMessage"></div>
+
+        <nav class="settings-nav">
+            <button class="nav-tab active" data-section="ai">AI & Prompts</button>
+            <button class="nav-tab" data-section="game">Game Rules</button>
+            <button class="nav-tab" data-section="multiplayer">Multiplayer</button>
+            <button class="nav-tab" data-section="content">Content & Safety</button>
+            <button class="nav-tab" data-section="ui">Interface</button>
+        </nav>
+
+        <!-- AI Settings Section -->
+        <div class="settings-section active" id="ai-section">
+            <div class="setting-group">
+                <h3>🤖 AI Backend Configuration</h3>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>AI Backend <span id="backendHealthIndicator" class="health-indicator"></span></h4>
+                        <p>Choose between Hugging Face Transformers or Ollama for AI responses</p>
+                    </div>
+                    <div class="setting-control">
+                        <select class="form-control" id="ai-backend" onchange="onBackendChange()">
+                            <option value="huggingface">Hugging Face Transformers</option>
+                            <option value="ollama">Ollama (Local Models)</option>
+                        </select>
+                        <div id="backendInfo" class="backend-info">
+                            Select a backend to see configuration options.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Model Name</h4>
+                        <p id="modelDescription">AI model to use for generating responses</p>
+                    </div>
+                    <div class="setting-control">
+                        <div class="model-selector">
+                            <select class="form-control" id="ai-model-name" style="display: none;">
+                                <option value="">Select a model...</option>
+                            </select>
+                            <input type="text" class="form-control" id="ai-model-name-text"
+                                   placeholder="e.g., microsoft/DialoGPT-medium">
+                            <button type="button" class="model-refresh-btn" onclick="refreshModels()">🔄</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>API URL</h4>
+                        <p id="apiUrlDescription">API endpoint URL (for Ollama or API-based backends)</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="url" class="form-control" id="ai-api-url"
+                               placeholder="http://localhost:11434">
+                    </div>
+                </div>
+
+                <div class="setting-item" id="apiTokenItem">
+                    <div class="setting-label">
+                        <h4>API Token</h4>
+                        <p>Authentication token for Hugging Face API (optional for local models)</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="password" class="form-control" id="ai-api-token"
+                               placeholder="hf_...">
+                    </div>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <h3>⚙️ AI Parameters</h3>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Temperature</h4>
+                        <p>Controls randomness in AI responses (0.0 = deterministic, 2.0 = very random)</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="range" class="form-control" id="ai-temperature"
+                               min="0" max="2" step="0.1" value="0.8">
+                        <div class="range-display" id="temperature-display">0.8</div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Max Tokens</h4>
+                        <p>Maximum length of AI responses in tokens</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="range" class="form-control" id="ai-max-tokens"
+                               min="50" max="4096" step="10" value="512">
+                        <div class="range-display" id="max-tokens-display">512</div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Context Length</h4>
+                        <p>Maximum context window for AI to remember previous conversation</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="range" class="form-control" id="ai-context-length"
+                               min="512" max="8192" step="128" value="2048">
+                        <div class="range-display" id="context-length-display">2048</div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Top P</h4>
+                        <p>Nucleus sampling parameter (0.1 = conservative, 1.0 = use full vocabulary)</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="range" class="form-control" id="ai-top-p"
+                               min="0.1" max="1.0" step="0.05" value="0.9">
+                        <div class="range-display" id="top-p-display">0.9</div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Top K</h4>
+                        <p>Limits vocabulary to top K most likely tokens (1-100)</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="range" class="form-control" id="ai-top-k"
+                               min="1" max="100" step="1" value="50">
+                        <div class="range-display" id="top-k-display">50</div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Repetition Penalty</h4>
+                        <p>Penalty for repeating words (1.0 = no penalty, 2.0 = strong penalty)</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="range" class="form-control" id="ai-repetition-penalty"
+                               min="0.5" max="2.0" step="0.05" value="1.1">
+                        <div class="range-display" id="repetition-penalty-display">1.1</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <h3>🛡️ AI Safety</h3>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Safety Filters</h4>
+                        <p>Enable content filtering for AI responses</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="checkbox" class="checkbox-control" id="ai-safety-filters">
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Prompt Injection Protection</h4>
+                        <p>Protect against attempts to override the AI's role</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="checkbox" class="checkbox-control" id="ai-prompt-injection-protection">
+                    </div>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <h3>📝 System Prompts</h3>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Dungeon Master Persona</h4>
+                        <p>Core personality and instructions for the AI Dungeon Master</p>
+                    </div>
+                    <div class="setting-control">
+                        <textarea class="form-control template-textarea" id="ai-dm-persona"
+                                  placeholder="Define the AI's role as a Dungeon Master..."></textarea>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Narration Template</h4>
+                        <p>Template for general game narration and scene descriptions</p>
+                    </div>
+                    <div class="setting-control">
+                        <textarea class="form-control template-textarea" id="ai-narration-template"
+                                  placeholder="Template for narration responses..."></textarea>
+                        <div class="template-helper">
+                            <strong>Available variables:</strong>
+                            <div class="template-variables">
+                                <span class="variable-tag" onclick="insertVariable('ai-narration-template', '{scene_description}')">scene_description</span>
+                                <span class="variable-tag" onclick="insertVariable('ai-narration-template', '{player_list}')">player_list</span>
+                                <span class="variable-tag" onclick="insertVariable('ai-narration-template', '{recent_actions}')">recent_actions</span>
+                                <span class="variable-tag" onclick="insertVariable('ai-narration-template', '{game_state}')">game_state</span>
+                                <span class="variable-tag" onclick="insertVariable('ai-narration-template', '{player_input}')">player_input</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>NPC Dialogue Template</h4>
+                        <p>Template for NPC conversations and interactions</p>
+                    </div>
+                    <div class="setting-control">
+                        <textarea class="form-control template-textarea" id="ai-npc-dialogue-template"
+                                  placeholder="Template for NPC dialogue..."></textarea>
+                        <div class="template-helper">
+                            <strong>Available variables:</strong>
+                            <div class="template-variables">
+                                <span class="variable-tag" onclick="insertVariable('ai-npc-dialogue-template', '{npc_name}')">npc_name</span>
+                                <span class="variable-tag" onclick="insertVariable('ai-npc-dialogue-template', '{npc_description}')">npc_description</span>
+                                <span class="variable-tag" onclick="insertVariable('ai-npc-dialogue-template', '{location}')">location</span>
+                                <span class="variable-tag" onclick="insertVariable('ai-npc-dialogue-template', '{context}')">context</span>
+                                <span class="variable-tag" onclick="insertVariable('ai-npc-dialogue-template', '{player_input}')">player_input</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Combat Template</h4>
+                        <p>Template for combat narration and action resolution</p>
+                    </div>
+                    <div class="setting-control">
+                        <textarea class="form-control template-textarea" id="ai-combat-template"
+                                  placeholder="Template for combat responses..."></textarea>
+                        <div class="template-helper">
+                            <strong>Available variables:</strong>
+                            <div class="template-variables">
+                                <span class="variable-tag" onclick="insertVariable('ai-combat-template', '{round_number}')">round_number</span>
+                                <span class="variable-tag" onclick="insertVariable('ai-combat-template', '{initiative_order}')">initiative_order</span>
+                                <span class="variable-tag" onclick="insertVariable('ai-combat-template', '{current_player}')">current_player</span>
+                                <span class="variable-tag" onclick="insertVariable('ai-combat-template', '{combat_state}')">combat_state</span>
+                                <span class="variable-tag" onclick="insertVariable('ai-combat-template', '{player_action}')">player_action</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Rules Section -->
+        <div class="settings-section" id="game-section">
+            <div class="setting-group">
+                <h3>📋 Core Rules</h3>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Ruleset</h4>
+                        <p>D&D edition to use for game mechanics</p>
+                    </div>
+                    <div class="setting-control">
+                        <select class="form-control" id="game-ruleset">
+                            <option value="5e">D&D 5th Edition</option>
+                            <option value="3.5e">D&D 3.5 Edition</option>
+                            <option value="pathfinder">Pathfinder 1st Edition</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Initiative Style</h4>
+                        <p>How initiative is handled in combat</p>
+                    </div>
+                    <div class="setting-control">
+                        <select class="form-control" id="game-initiative-style">
+                            <option value="standard">Standard (Individual rolls)</option>
+                            <option value="group">Group Initiative</option>
+                            <option value="theater">Theater of the Mind</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Turn Timer</h4>
+                        <p>Time limit for player turns in seconds (0 = no limit)</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="number" class="form-control" id="game-turn-timer"
+                               min="0" max="300" value="0">
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Voting Rules</h4>
+                        <p>How group decisions are resolved</p>
+                    </div>
+                    <div class="setting-control">
+                        <select class="form-control" id="game-voting-rules">
+                            <option value="majority">Majority Vote</option>
+                            <option value="unanimous">Unanimous Vote</option>
+                            <option value="gm_override">GM Override</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <h3>⚔️ Combat Options</h3>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Death Saves</h4>
+                        <p>Enable death saving throws for unconscious characters</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="checkbox" class="checkbox-control" id="game-death-saves-enabled">
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Conditions System</h4>
+                        <p>Track status effects like poisoned, charmed, etc.</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="checkbox" class="checkbox-control" id="game-conditions-enabled">
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Automatic HP Tracking</h4>
+                        <p>Automatically track hit points during combat</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="checkbox" class="checkbox-control" id="game-automatic-hp-tracking">
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Critical Hit Confirmation</h4>
+                        <p>Require confirmation rolls for critical hits</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="checkbox" class="checkbox-control" id="game-critical-hit-confirmation">
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Flanking Rules</h4>
+                        <p>Grant advantage when flanking enemies</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="checkbox" class="checkbox-control" id="game-flanking-rules">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Multiplayer Section -->
+        <div class="settings-section" id="multiplayer-section">
+            <div class="setting-group">
+                <h3>👥 Player Limits</h3>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Max Players per Campaign</h4>
+                        <p>Maximum number of players allowed in a single campaign</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="range" class="form-control" id="multiplayer-max-players"
+                               min="2" max="10" step="1" value="6">
+                        <div class="range-display" id="max-players-display">6</div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Max Concurrent Scenes</h4>
+                        <p>Maximum number of scenes that can run simultaneously</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="range" class="form-control" id="multiplayer-max-scenes"
+                               min="1" max="5" step="1" value="3">
+                        <div class="range-display" id="max-scenes-display">3</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <h3>⏱️ Session Management</h3>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Message Rate Limit</h4>
+                        <p>Maximum messages per minute per player</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="range" class="form-control" id="multiplayer-message-rate-limit"
+                               min="5" max="30" step="1" value="10">
+                        <div class="range-display" id="message-rate-limit-display">10</div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Session Timeout</h4>
+                        <p>Minutes of inactivity before automatic disconnect</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="range" class="form-control" id="multiplayer-session-timeout"
+                               min="15" max="240" step="15" value="60">
+                        <div class="range-display" id="session-timeout-display">60</div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Auto-Save Interval</h4>
+                        <p>Seconds between automatic game state saves</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="range" class="form-control" id="multiplayer-auto-save-interval"
+                               min="60" max="600" step="30" value="300">
+                        <div class="range-display" id="auto-save-interval-display">300</div>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Spectator Mode</h4>
+                        <p>Allow observers to watch campaigns without participating</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="checkbox" class="checkbox-control" id="multiplayer-spectator-mode">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Content & Safety Section -->
+        <div class="settings-section" id="content-section">
+            <div class="setting-group">
+                <h3>🛡️ Content Rating</h3>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Content Rating</h4>
+                        <p>Age-appropriate content level for the campaign</p>
+                    </div>
+                    <div class="setting-control">
+                        <select class="form-control" id="content-rating">
+                            <option value="PG">PG - Family Friendly</option>
+                            <option value="PG-13">PG-13 - Teen Appropriate</option>
+                            <option value="R">R - Mature Content</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Violence Level</h4>
+                        <p>Level of violence descriptions in the game</p>
+                    </div>
+                    <div class="setting-control">
+                        <select class="form-control" id="content-violence-level">
+                            <option value="minimal">Minimal - Light descriptions</option>
+                            <option value="moderate">Moderate - Standard fantasy violence</option>
+                            <option value="high">High - Detailed combat descriptions</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <h3>🔍 Content Filters</h3>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Profanity Filter</h4>
+                        <p>Automatically filter offensive language</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="checkbox" class="checkbox-control" id="content-profanity-filter">
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Harassment Detection</h4>
+                        <p>Detect and prevent harassment between players</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="checkbox" class="checkbox-control" id="content-harassment-detection">
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Romance Content</h4>
+                        <p>Allow romantic roleplay scenarios</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="checkbox" class="checkbox-control" id="content-romance-content">
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Horror Content</h4>
+                        <p>Allow horror themes and scary situations</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="checkbox" class="checkbox-control" id="content-horror-content">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Interface Section -->
+        <div class="settings-section" id="ui-section">
+            <div class="setting-group">
+                <h3>🎨 Appearance</h3>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Theme</h4>
+                        <p>Color scheme for the interface</p>
+                    </div>
+                    <div class="setting-control">
+                        <select class="form-control" id="ui-theme">
+                            <option value="light">Light Theme</option>
+                            <option value="dark">Dark Theme</option>
+                            <option value="auto">Auto (System)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Font Size</h4>
+                        <p>Text size in the interface</p>
+                    </div>
+                    <div class="setting-control">
+                        <select class="form-control" id="ui-font-size">
+                            <option value="small">Small</option>
+                            <option value="medium">Medium</option>
+                            <option value="large">Large</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Compact Mode</h4>
+                        <p>Use a more compact interface layout</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="checkbox" class="checkbox-control" id="ui-compact-mode">
+                    </div>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <h3>🔊 Audio & Visual Effects</h3>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Sound Effects</h4>
+                        <p>Play sound effects for actions and events</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="checkbox" class="checkbox-control" id="ui-sound-effects">
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Background Music</h4>
+                        <p>Play ambient background music</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="checkbox" class="checkbox-control" id="ui-background-music">
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Notification Sounds</h4>
+                        <p>Play sounds for notifications and alerts</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="checkbox" class="checkbox-control" id="ui-notification-sounds">
+                    </div>
+                </div>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Dice Animation</h4>
+                        <p>Animate dice rolls with visual effects</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="checkbox" class="checkbox-control" id="ui-dice-animation">
+                    </div>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <h3>💬 Chat Settings</h3>
+
+                <div class="setting-item">
+                    <div class="setting-label">
+                        <h4>Chat Timestamps</h4>
+                        <p>Show timestamps on chat messages</p>
+                    </div>
+                    <div class="setting-control">
+                        <input type="checkbox" class="checkbox-control" id="ui-chat-timestamps">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button class="btn btn-primary" onclick="saveSettings()">💾 Save Settings</button>
+            <button class="btn btn-secondary" onclick="loadSettings()">🔄 Reload Settings</button>
+            <button class="btn btn-secondary" onclick="testConnection()">🔍 Test AI Connection</button>
+            <button class="btn btn-secondary" onclick="exportSettings()">📤 Export Settings</button>
+            <button class="btn btn-secondary" onclick="importSettings()">📥 Import Settings</button>
+            <button class="btn btn-danger" onclick="resetSettings()">⚠️ Reset to Defaults</button>
+        </div>
+    </div>
+
+    <script src="/static/settings.js"></script>
+</body>
+</html>

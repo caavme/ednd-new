@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI D&D Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎲 AI Dungeon Master</h1>
+            <p>Your AI-powered D&D adventure awaits</p>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <div class="icon">🎮</div>
+                <h2>Play Game</h2>
+                <p>Join or create campaigns, interact with the AI Dungeon Master, and embark on epic adventures with friends.</p>
+                <a href="/game" class="btn">Start Playing</a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="icon">⚙️</div>
+                <h2>Settings</h2>
+                <p>Configure AI behavior, switch between Ollama and Hugging Face, customize system prompts, and adjust all game settings.</p>
+                <a href="/settings" class="btn">Open Settings</a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="icon">📚</div>
+                <h2>API Documentation</h2>
+                <p>Explore the REST API endpoints and integrate with the D&D system programmatically.</p>
+                <a href="/docs" class="btn">View Docs</a>
+            </div>
+
+            <div class="dashboard-card">
+                <div class="icon">🔍</div>
+                <h2>System Health</h2>
+                <p>Monitor system status, AI engine health, and active connections.</p>
+                <a href="/health" class="btn" target="_blank">Check Health</a>
+            </div>
+        </div>
+
+        <div class="quick-actions">
+            <button class="btn" onclick="quickStart()">🚀 Quick Start</button>
+            <button class="btn btn-secondary" onclick="loadDemo()">📖 Load Demo</button>
+            <button class="btn btn-secondary" onclick="showHelp()">❓ Help</button>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="number" id="campaignsCount">-</div>
+                <div class="label">Active Campaigns</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="playersCount">-</div>
+                <div class="label">Connected Players</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="aiStatus">🤖</div>
+                <div class="label">AI Status</div>
+            </div>
+            <div class="stat-card">
+                <div class="number" id="uptime">-</div>
+                <div class="label">System Uptime</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Load dashboard stats
+        async function loadStats() {
+            try {
+                const response = await fetch('/health');
+                const health = await response.json();
+
+                document.getElementById('aiStatus').textContent = health.ai_engine?.status === 'healthy' ? '✅' : '❌';
+                document.getElementById('playersCount').textContent = health.active_connections || 0;
+                document.getElementById('uptime').textContent = 'Online';
+
+            } catch (error) {
+                console.error('Failed to load stats:', error);
+            }
+        }
+
+        function quickStart() {
+            window.location.href = '/game';
+        }
+
+        function loadDemo() {
+            fetch('/demo/login?username=demo_player', { method: 'POST' })
+                .then(() => window.location.href = '/game')
+                .catch(console.error);
+        }
+
+        function showHelp() {
+            alert(`AI D&D Help:
+
+🎮 Play Game - Main game interface with real-time multiplayer
+⚙️ Settings - Configure AI backend (Ollama/Hugging Face), system prompts, and game rules
+📚 API Docs - Complete technical documentation
+🚀 Quick Start - Jump right into a game
+
+AI Backend Options:
+• 🦙 Ollama - Local models (llama2, mistral, etc.)
+• 🤗 Hugging Face - Cloud models or local transformers
+
+Features:
+• Real-time multiplayer with WebSockets
+• Switchable AI backends (Ollama ⇄ Hugging Face)
+• Custom system prompts and DM personas
+• Full D&D 5e rules engine
+• Dice rolling and skill checks
+• Import/export settings
+• Campaign and character management
+
+Visit /settings to configure AI backend and /docs for API documentation.`);
+        }
+
+        document.addEventListener('DOMContentLoaded', loadStats);
+    </script>
+</body>
+</html>

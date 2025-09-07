@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI D&D Game</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <style>
+        /* Character Creation Modal Enhanced Styles */
+        .character-stats-editor {
+            margin: 15px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+        }
+
+        /* Enhanced Modal for Scrollable Character Creation */
+        .modal-content.character-modal {
+            max-width: 900px;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-body {
+            flex: 1;
+            overflow-y: auto;
+            padding: 0 5px;
+            margin: 0 -5px;
+        }
+
+            /* Custom scrollbar styling */
+            .modal-body::-webkit-scrollbar {
+                width: 8px;
+            }
+
+            .modal-body::-webkit-scrollbar-track {
+                background: #f1f1f1;
+                border-radius: 4px;
+            }
+
+            .modal-body::-webkit-scrollbar-thumb {
+                background: #c1c1c1;
+                border-radius: 4px;
+            }
+
+                .modal-body::-webkit-scrollbar-thumb:hover {
+                    background: #a8a8a8;
+                }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .stat-editor {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+
+        .stat-label {
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            color: #333;
+        }
+
+        /* Slider-based stat system */
+        .stat-slider-container {
+            margin: 10px 0;
+        }
+
+        .stat-slider {
+            width: 100%;
+            -webkit-appearance: none;
+            height: 8px;
+            border-radius: 5px;
+            background: #ddd;
+            outline: none;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+
+            .stat-slider:hover {
+                opacity: 1;
+            }
+
+            .stat-slider::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                appearance: none;
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                background: #ac8651;
+                cursor: pointer;
+            }
+
+            .stat-slider::-moz-range-thumb {
+                width: 20px;
+                height: 20px;
+                border-radius: 50%;
+                background: #ac8651;
+                cursor: pointer;
+                border: none;
+            }
+
+        .stat-value-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        .stat-value {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .stat-modifier {
+            font-size: 0.9rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        .stat-cost {
+            font-size: 0.8rem;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .point-buy-info {
+            background: linear-gradient(135deg, #f7ebd0 0%, #cac5b6 100%);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #d3b279;
+            font-size: 0.9rem;
+        }
+
+        .stat-generation-methods {
+            margin-bottom: 20px;
+        }
+
+        .method-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+
+        .method-btn {
+            padding: 8px 16px;
+            border: 2px solid #ac8651;
+            background: #fff;
+            color: #ac8651;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+            .method-btn:hover {
+                background: #ac8651;
+                color: #fff;
+            }
+
+            .method-btn.active {
+                background: #ac8651;
+                color: #fff;
+                box-shadow: 0 2px 8px rgba(172, 134, 81, 0.3);
+            }
+
+        .additional-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+            .additional-stats .form-group {
+                margin-bottom: 10px;
+            }
+
+            .additional-stats input {
+                width: 100%;
+            }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .modal-content.character-modal {
+                width: 95%;
+                max-height: 95vh;
+                margin: 2.5% auto;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .additional-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .method-buttons {
+                flex-direction: column;
+            }
+        }
+
+        .modal-footer {
+            border-top: 1px solid #d3b279;
+            padding-top: 20px;
+            margin-top: 20px;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="header game-header">
+        <h1>
+            <span>🎲</span>
+            <span id="campaignName">AI D&D Game</span>
+        </h1>
+        <div class="header-actions">
+            <span id="connectionStatus">
+                <span class="status-indicator status-offline"></span>
+                Connecting...
+            </span>
+            <button class="btn btn-secondary btn-small" onclick="showCampaignModal()">Campaigns</button>
+            <button class="btn btn-secondary btn-small" onclick="showCharacterModal()">Characters</button>
+            <a href="/settings" class="btn btn-secondary btn-small">Settings</a>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <aside class="sidebar">
+            <!-- Character Info -->
+            <div class="character-info" id="characterInfo">
+                <h3>Select a Character</h3>
+                <p>Join a campaign and create or select a character to begin playing.</p>
+            </div>
+
+            <!-- Current Scene -->
+            <div class="scene-info" id="sceneInfo" style="display: none;">
+                <h3 id="sceneName">Loading...</h3>
+                <div class="scene-description" id="sceneDescription"></div>
+            </div>
+
+            <!-- Players List -->
+            <div class="players-list">
+                <h4>Connected Players</h4>
+                <div id="playersList">
+                    <div class="loading">Loading players</div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="dice-section">
+                <h4>Quick Dice Rolls</h4>
+                <div class="dice-controls">
+                    <button class="dice-button" onclick="rollDice('d4')">d4</button>
+                    <button class="dice-button" onclick="rollDice('d6')">d6</button>
+                    <button class="dice-button" onclick="rollDice('d8')">d8</button>
+                    <button class="dice-button" onclick="rollDice('d10')">d10</button>
+                    <button class="dice-button" onclick="rollDice('d12')">d12</button>
+                    <button class="dice-button" onclick="rollDice('d20')">d20</button>
+                    <button class="dice-button" onclick="rollDice('d100')">d100</button>
+                </div>
+                <div style="margin-top: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                    <label for="diceModifier">Modifier:</label>
+                    <input type="number" id="diceModifier" class="modifier-input" value="0">
+                    <label>
+                        <input type="checkbox" id="advantageCheck"> Advantage
+                    </label>
+                    <label>
+                        <input type="checkbox" id="disadvantageCheck"> Disadvantage
+                    </label>
+                </div>
+            </div>
+        </aside>
+
+        <main class="game-area">
+            <!-- Game Log -->
+            <div class="game-log" id="gameLog">
+                <div class="log-entry system">
+                    <div class="log-timestamp">Just now</div>
+                    <div class="log-content">Welcome to AI D&D! Connect to a campaign to begin your adventure.</div>
+                </div>
+            </div>
+
+            <!-- Player Actions -->
+            <div class="player-actions">
+                <button class="btn btn-primary" onclick="triggerAIResponse()">🤖 Ask the DM</button>
+                <button class="btn btn-secondary" onclick="sendWhisper()">💬 Whisper</button>
+                <button class="btn btn-secondary" onclick="showInitiativeModal()">⚔️ Roll Initiative</button>
+                <button class="btn btn-secondary" onclick="showSkillCheckModal()">🎯 Skill Check</button>
+                <button class="btn btn-info btn-small" onclick="testAIHealth()" title="Test AI engine health and configuration">🔍 Test AI</button>
+                <button class="btn btn-secondary btn-small" onclick="ensureActiveScene()" title="Join or create a scene for advanced multiplayer features (optional)">🎬 Scene (Optional)</button>
+            </div>
+
+            <!-- Action Input -->
+            <div class="action-input-section">
+                <textarea id="actionInput" class="action-input"
+                          placeholder="Describe your action... (e.g., 'I search the room for traps' or 'I attack the goblin with my sword')"></textarea>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="sendAction()">Send Action</button>
+                    <button class="btn btn-secondary" onclick="sendChat()">Send Chat</button>
+                    <button class="btn btn-secondary" onclick="clearInput()">Clear</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Campaign Selection Modal -->
+    <div id="campaignModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Select Campaign</h2>
+                <span class="close" onclick="closeCampaignModal()">&times;</span>
+            </div>
+            <div id="campaignList">
+                <div class="loading">Loading campaigns</div>
+            </div>
+            <div style="margin-top: 20px;">
+                <button class="btn btn-primary" onclick="showCreateCampaignModal()">Create New Campaign</button>
+                <button class="btn btn-secondary" onclick="refreshCampaigns()">Refresh</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Character Selection Modal -->
+    <div id="characterModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Select Character</h2>
+                <span class="close" onclick="closeCharacterModal()">&times;</span>
+            </div>
+            <div id="characterList">
+                <div class="loading">Loading characters</div>
+            </div>
+            <div style="margin-top: 20px;">
+                <button class="btn btn-primary" onclick="showCreateCharacterModal()">Create New Character</button>
+                <button class="btn btn-secondary" onclick="refreshCharacters()">Refresh</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Campaign Modal -->
+    <div id="createCampaignModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Create Campaign</h2>
+                <span class="close" onclick="closeCreateCampaignModal()">&times;</span>
+            </div>
+            <form id="createCampaignForm" onsubmit="createCampaign(event)">
+                <div class="form-group">
+                    <label for="campaignNameInput">Campaign Name</label>
+                    <input type="text" id="campaignNameInput" class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="campaignDescInput">Description</label>
+                    <textarea id="campaignDescInput" class="form-control" rows="3"></textarea>
+                </div>
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button type="button" class="btn btn-secondary" onclick="closeCreateCampaignModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Create Campaign</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Enhanced Scrollable Create Character Modal -->
+    <div id="createCharacterModal" class="modal">
+        <div class="modal-content character-modal">
+            <div class="modal-header">
+                <h2>Create Character</h2>
+                <span class="close" onclick="closeCreateCharacterModal()">&times;</span>
+            </div>
+
+            <div class="modal-body">
+                <form id="createCharacterForm" onsubmit="createCharacter(event)">
+                    <!-- Basic Information -->
+                    <div class="form-group">
+                        <label for="characterNameInput">Character Name</label>
+                        <input type="text" id="characterNameInput" class="form-control" required>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label for="characterRaceInput">Race</label>
+                            <select id="characterRaceInput" class="form-control" required>
+                                <option value="">Select Race</option>
+                                <option value="HUMAN">Human</option>
+                                <option value="ELF">Elf</option>
+                                <option value="DWARF">Dwarf</option>
+                                <option value="HALFLING">Halfling</option>
+                                <option value="DRAGONBORN">Dragonborn</option>
+                                <option value="GNOME">Gnome</option>
+                                <option value="HALF_ELF">Half-Elf</option>
+                                <option value="HALF_ORC">Half-Orc</option>
+                                <option value="TIEFLING">Tiefling</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="characterClassInput">Class</label>
+                            <select id="characterClassInput" class="form-control" required>
+                                <option value="">Select Class</option>
+                                <option value="BARBARIAN">Barbarian</option>
+                                <option value="BARD">Bard</option>
+                                <option value="CLERIC">Cleric</option>
+                                <option value="DRUID">Druid</option>
+                                <option value="FIGHTER">Fighter</option>
+                                <option value="MONK">Monk</option>
+                                <option value="PALADIN">Paladin</option>
+                                <option value="RANGER">Ranger</option>
+                                <option value="ROGUE">Rogue</option>
+                                <option value="SORCERER">Sorcerer</option>
+                                <option value="WARLOCK">Warlock</option>
+                                <option value="WIZARD">Wizard</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Ability Score Editor with Sliders -->
+                    <div class="character-stats-editor">
+                        <h4>🎲 Ability Scores</h4>
+
+                        <div class="point-buy-info">
+                            <strong>Point Buy System:</strong> Use sliders to distribute 27 points among your abilities.
+                            <br><strong>Points Remaining:</strong> <span id="pointsRemaining">27</span>
+                        </div>
+
+                        <div class="stat-generation-methods">
+                            <label><strong>Generation Method:</strong></label>
+                            <div class="method-buttons">
+                                <button type="button" class="method-btn active" onclick="setStatMethod('pointbuy')">Point Buy</button>
+                                <button type="button" class="method-btn" onclick="setStatMethod('standard')">Standard Array</button>
+                                <button type="button" class="method-btn" onclick="setStatMethod('roll')">Roll 4d6</button>
+                                <button type="button" class="method-btn" onclick="setStatMethod('manual')">Manual Entry</button>
+                            </div>
+                        </div>
+
+                        <div class="stats-grid">
+                            <div class="stat-editor">
+                                <div class="stat-label">Strength</div>
+                                <div class="stat-slider-container">
+                                    <input type="range" class="stat-slider" id="strength" min="8" max="15" value="8" oninput="updateStatCosts()">
+                                </div>
+                                <div class="stat-value-display">
+                                    <span class="stat-value" id="strengthValue">8</span>
+                                    <span class="stat-modifier" id="strengthMod">-1</span>
+                                </div>
+                                <div class="stat-cost" id="strengthCost">Cost: 0</div>
+                            </div>
+
+                            <div class="stat-editor">
+                                <div class="stat-label">Dexterity</div>
+                                <div class="stat-slider-container">
+                                    <input type="range" class="stat-slider" id="dexterity" min="8" max="15" value="8" oninput="updateStatCosts()">
+                                </div>
+                                <div class="stat-value-display">
+                                    <span class="stat-value" id="dexterityValue">8</span>
+                                    <span class="stat-modifier" id="dexterityMod">-1</span>
+                                </div>
+                                <div class="stat-cost" id="dexterityCost">Cost: 0</div>
+                            </div>
+
+                            <div class="stat-editor">
+                                <div class="stat-label">Constitution</div>
+                                <div class="stat-slider-container">
+                                    <input type="range" class="stat-slider" id="constitution" min="8" max="15" value="8" oninput="updateStatCosts()">
+                                </div>
+                                <div class="stat-value-display">
+                                    <span class="stat-value" id="constitutionValue">8</span>
+                                    <span class="stat-modifier" id="constitutionMod">-1</span>
+                                </div>
+                                <div class="stat-cost" id="constitutionCost">Cost: 0</div>
+                            </div>
+
+                            <div class="stat-editor">
+                                <div class="stat-label">Intelligence</div>
+                                <div class="stat-slider-container">
+                                    <input type="range" class="stat-slider" id="intelligence" min="8" max="15" value="8" oninput="updateStatCosts()">
+                                </div>
+                                <div class="stat-value-display">
+                                    <span class="stat-value" id="intelligenceValue">8</span>
+                                    <span class="stat-modifier" id="intelligenceMod">-1</span>
+                                </div>
+                                <div class="stat-cost" id="intelligenceCost">Cost: 0</div>
+                            </div>
+
+                            <div class="stat-editor">
+                                <div class="stat-label">Wisdom</div>
+                                <div class="stat-slider-container">
+                                    <input type="range" class="stat-slider" id="wisdom" min="8" max="15" value="8" oninput="updateStatCosts()">
+                                </div>
+                                <div class="stat-value-display">
+                                    <span class="stat-value" id="wisdomValue">8</span>
+                                    <span class="stat-modifier" id="wisdomMod">-1</span>
+                                </div>
+                                <div class="stat-cost" id="wisdomCost">Cost: 0</div>
+                            </div>
+
+                            <div class="stat-editor">
+                                <div class="stat-label">Charisma</div>
+                                <div class="stat-slider-container">
+                                    <input type="range" class="stat-slider" id="charisma" min="8" max="15" value="8" oninput="updateStatCosts()">
+                                </div>
+                                <div class="stat-value-display">
+                                    <span class="stat-value" id="charismaValue">8</span>
+                                    <span class="stat-modifier" id="charismaMod">-1</span>
+                                </div>
+                                <div class="stat-cost" id="charismaCost">Cost: 0</div>
+                            </div>
+                        </div>
+
+                        <!-- Additional Character Stats -->
+                        <div class="additional-stats">
+                            <div class="form-group">
+                                <label for="hitPointsInput">Hit Points</label>
+                                <input type="number" id="hitPointsInput" class="form-control" min="1" max="100" value="10">
+                            </div>
+                            <div class="form-group">
+                                <label for="armorClassInput">Armor Class</label>
+                                <input type="number" id="armorClassInput" class="form-control" min="1" max="30" value="10">
+                            </div>
+                            <div class="form-group">
+                                <label for="speedInput">Speed (ft)</label>
+                                <input type="number" id="speedInput" class="form-control" min="0" max="120" value="30">
+                            </div>
+                            <div class="form-group">
+                                <label for="levelInput">Level</label>
+                                <input type="number" id="levelInput" class="form-control" min="1" max="20" value="1">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Character Details -->
+                    <div class="form-group">
+                        <label for="characterBackgroundInput">Background</label>
+                        <input type="text" id="characterBackgroundInput" class="form-control" placeholder="e.g., Noble, Soldier, Folk Hero">
+                    </div>
+                    <div class="form-group">
+                        <label for="characterPersonalityInput">Personality & Backstory</label>
+                        <textarea id="characterPersonalityInput" class="form-control" rows="3" placeholder="Describe your character's personality, backstory, and motivations..."></textarea>
+                    </div>
+                </form>
+            </div>
+
+            <div class="modal-footer">
+                <div style="display: flex; gap: 10px; justify-content: flex-end;">
+                    <button type="button" class="btn btn-secondary" onclick="closeCreateCharacterModal()">Cancel</button>
+                    <button type="submit" class="btn btn-primary" onclick="createCharacter(event)">Create Character</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/game.js"></script>
+</body>
+</html>

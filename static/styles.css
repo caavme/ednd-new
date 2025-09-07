@@ -1,0 +1,947 @@
+/* ==========================================================================
+   AI D&D Application - Shared Styles - DESERT THEME
+   ========================================================================== */
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f7ebd0;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   Layout Components
+   ========================================================================== */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: rgba(202, 197, 182, 0.95);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 20px 40px rgba(155, 60, 36, 0.2);
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #646450;
+}
+
+    .header h1 {
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        background: linear-gradient(135deg, #ac8651 0%, #d3b279 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .header p {
+        color: #646450;
+        font-size: 1.1rem;
+    }
+
+/* ==========================================================================
+   Navigation
+   ========================================================================== */
+
+.settings-nav {
+    display: flex;
+    margin-bottom: 30px;
+    border-bottom: 2px solid #d3b279;
+    overflow-x: auto;
+}
+
+.nav-tab {
+    padding: 12px 24px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #646450;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+    .nav-tab:hover {
+        color: #ac8651;
+    }
+
+    .nav-tab.active {
+        color: #ac8651;
+        border-bottom: 3px solid #ac8651;
+        font-weight: 600;
+    }
+
+/* Game Interface Header */
+.header.game-header {
+    background: rgba(155, 60, 36, 0.8);
+    color: #f7ebd0;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    border-radius: 0;
+    margin-bottom: 0;
+}
+
+    .header.game-header h1 {
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: #f7ebd0;
+        background: none;
+        -webkit-text-fill-color: #f7ebd0;
+    }
+
+.header-actions {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+}
+
+/* ==========================================================================
+   Sections and Content Areas
+   ========================================================================== */
+
+.settings-section {
+    display: none;
+}
+
+    .settings-section.active {
+        display: block;
+        animation: fadeIn 0.3s ease-in-out;
+    }
+
+.main-content {
+    flex: 1;
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.sidebar {
+    width: 300px;
+    background: rgba(202, 197, 182, 0.95);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(155, 60, 36, 0.2);
+    height: fit-content;
+}
+
+.game-area {
+    flex: 1;
+    background: rgba(202, 197, 182, 0.95);
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 10px 30px rgba(155, 60, 36, 0.2);
+    display: flex;
+    flex-direction: column;
+    min-height: 600px;
+}
+
+/* ==========================================================================
+   Settings Components
+   ========================================================================== */
+
+.setting-group {
+    background: #f7ebd0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-left: 4px solid #ac8651;
+}
+
+    .setting-group h3 {
+        color: #646450;
+        margin-bottom: 15px;
+        font-size: 1.3rem;
+    }
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+    .setting-item:last-child {
+        margin-bottom: 0;
+    }
+
+.setting-label {
+    flex: 1;
+    min-width: 200px;
+}
+
+    .setting-label h4 {
+        color: #646450;
+        margin-bottom: 5px;
+        font-size: 1rem;
+    }
+
+    .setting-label p {
+        color: #646450;
+        font-size: 0.9rem;
+        line-height: 1.4;
+    }
+
+.setting-control {
+    flex: 0 0 auto;
+    min-width: 200px;
+}
+
+/* ==========================================================================
+   Form Controls
+   ========================================================================== */
+
+.form-control {
+    width: 100%;
+    padding: 8px 12px;
+    border: 2px solid #d3b279;
+    border-radius: 6px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+    .form-control:focus {
+        outline: none;
+        border-color: #ac8651;
+        box-shadow: 0 0 0 3px rgba(172, 134, 81, 0.2);
+    }
+
+    .form-control[type="range"] {
+        padding: 5px 0;
+    }
+
+.range-display {
+    margin-top: 5px;
+    font-weight: 500;
+    color: #ac8651;
+    text-align: center;
+}
+
+.checkbox-control {
+    width: 20px;
+    height: 20px;
+    accent-color: #ac8651;
+}
+
+.textarea-control {
+    min-height: 120px;
+    font-family: 'Courier New', monospace;
+    resize: vertical;
+}
+
+.template-textarea {
+    min-height: 200px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+}
+
+.modifier-input {
+    width: 60px;
+    padding: 6px;
+    border: 1px solid #d3b279;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.action-input {
+    padding: 12px;
+    border: 2px solid #d3b279;
+    border-radius: 8px;
+    resize: vertical;
+    min-height: 80px;
+    font-family: inherit;
+}
+
+    .action-input:focus {
+        outline: none;
+        border-color: #ac8651;
+        box-shadow: 0 0 0 3px rgba(172, 134, 81, 0.2);
+    }
+
+/* ==========================================================================
+   Buttons
+   ========================================================================== */
+
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    text-align: center;
+    line-height: 1;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #ac8651 0%, #d3b279 100%);
+    color: white;
+}
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(172, 134, 81, 0.4);
+    }
+
+.btn-secondary {
+    background: #646450;
+    color: white;
+}
+
+    .btn-secondary:hover {
+        background: #9b3c24;
+        transform: translateY(-2px);
+    }
+
+.btn-warning {
+    background: #d3b279;
+    color: white;
+}
+
+    .btn-warning:hover {
+        background: #ac8651;
+        transform: translateY(-2px);
+    }
+
+.btn-info {
+    background: #cac5b6;
+    color: #646450;
+}
+
+    .btn-info:hover {
+        background: #d3b279;
+        color: white;
+        transform: translateY(-2px);
+    }
+
+.btn-danger {
+    background: #9b3c24;
+    color: white;
+}
+
+    .btn-danger:hover {
+        background: #646450;
+        transform: translateY(-2px);
+    }
+
+.actions {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.player-actions {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Small button variant */
+.btn-small {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+}
+
+.dice-button {
+    background: linear-gradient(135deg, #ac8651 0%, #d3b279 100%);
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+    .dice-button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 3px 10px rgba(172, 134, 81, 0.4);
+    }
+
+.model-refresh-btn {
+    padding: 6px 12px;
+    font-size: 0.8rem;
+    background: #f7ebd0;
+    border: 1px solid #d3b279;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+    .model-refresh-btn:hover {
+        background: #cac5b6;
+    }
+
+/* ==========================================================================
+   Status and Messages
+   ========================================================================== */
+
+.status-message {
+    padding: 15px;
+    border-radius: 6px;
+    margin: 20px 0;
+    font-weight: 500;
+    display: none;
+}
+
+.status-success {
+    background: #f0f8e8;
+    color: #4a5c2a;
+    border: 1px solid #c8d6b9;
+}
+
+.status-error {
+    background: #f8e8d7;
+    color: #9b3c24;
+    border: 1px solid #e6c5a6;
+}
+
+.status-warning {
+    background: #f7ebd0;
+    color: #646450;
+    border: 1px solid #d3b279;
+}
+
+.status-indicator {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.status-online {
+    background: #9acd32;
+}
+
+.status-offline {
+    background: #9b3c24;
+}
+
+.health-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-left: 10px;
+}
+
+.health-healthy {
+    background: #9acd32;
+}
+
+.health-unhealthy {
+    background: #9b3c24;
+}
+
+/* ==========================================================================
+   Game Interface Components
+   ========================================================================== */
+
+.character-info {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f7ebd0;
+    border-radius: 8px;
+    border-left: 4px solid #ac8651;
+}
+
+    .character-info h3 {
+        margin-bottom: 10px;
+        color: #646450;
+    }
+
+.character-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.stat-box {
+    background: #cac5b6;
+    padding: 8px;
+    border-radius: 6px;
+    text-align: center;
+    border: 1px solid #d3b279;
+}
+
+    .stat-box .label {
+        font-size: 0.8rem;
+        color: #646450;
+        margin-bottom: 2px;
+    }
+
+    .stat-box .value {
+        font-weight: bold;
+        color: #646450;
+    }
+
+.scene-info {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f0e6d2;
+    border-radius: 8px;
+    border-left: 4px solid #ac8651;
+}
+
+    .scene-info h3 {
+        margin-bottom: 5px;
+        color: #646450;
+    }
+
+.scene-description {
+    color: #646450;
+    line-height: 1.4;
+    font-style: italic;
+}
+
+.game-log {
+    flex: 1;
+    border: 1px solid #d3b279;
+    border-radius: 8px;
+    background: #fefcf7;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    max-height: 400px;
+}
+
+.log-entry {
+    padding: 12px;
+    border-bottom: 1px solid #cac5b6;
+}
+
+    .log-entry:last-child {
+        border-bottom: none;
+    }
+
+    .log-entry.dm-narration {
+        background: #f7ebd0;
+        border-left: 4px solid #d3b279;
+    }
+
+    .log-entry.player-action {
+        background: #f0f8e8;
+        border-left: 4px solid #9acd32;
+    }
+
+    .log-entry.dice-roll {
+        background: #f5e6d3;
+        border-left: 4px solid #ac8651;
+    }
+
+    .log-entry.system {
+        background: #f0f0e8;
+        border-left: 4px solid #646450;
+        font-style: italic;
+    }
+
+.log-timestamp {
+    font-size: 0.8rem;
+    color: #646450;
+    float: right;
+}
+
+.log-content {
+    margin-top: 5px;
+    line-height: 1.4;
+}
+
+.players-list {
+    margin-bottom: 20px;
+}
+
+    .players-list h4 {
+        margin-bottom: 10px;
+        color: #646450;
+    }
+
+.player-item {
+    display: flex;
+    align-items: center;
+    padding: 8px;
+    margin-bottom: 5px;
+    background: #cac5b6;
+    border-radius: 6px;
+    border: 1px solid #d3b279;
+}
+
+.dice-section {
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f7ebd0;
+    border-radius: 8px;
+}
+
+    .dice-section h4 {
+        margin-bottom: 10px;
+        color: #646450;
+    }
+
+/* ==========================================================================
+   Dashboard Components
+   ========================================================================== */
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.dashboard-card {
+    background: rgba(202, 197, 182, 0.95);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(155, 60, 36, 0.2);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+    .dashboard-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .dashboard-card .icon {
+        font-size: 4rem;
+        margin-bottom: 20px;
+    }
+
+    .dashboard-card h2 {
+        color: #646450;
+        margin-bottom: 15px;
+        font-size: 1.5rem;
+    }
+
+    .dashboard-card p {
+        color: #646450;
+        margin-bottom: 20px;
+        line-height: 1.6;
+    }
+
+.quick-actions {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-top: 40px;
+}
+
+.stat-card {
+    background: rgba(155, 60, 36, 0.8);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    color: #f7ebd0;
+    backdrop-filter: blur(10px);
+}
+
+    .stat-card .number {
+        font-size: 2.5rem;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+
+    .stat-card .label {
+        opacity: 0.8;
+        font-size: 0.9rem;
+    }
+
+/* ==========================================================================
+   Template and Helper Components
+   ========================================================================== */
+
+.template-helper {
+    background: #f0e6d2;
+    border: 1px solid #d3b279;
+    border-radius: 4px;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 0.9rem;
+}
+
+.template-variables {
+    margin-top: 5px;
+}
+
+.variable-tag {
+    display: inline-block;
+    background: #ac8651;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 0.8rem;
+    margin: 2px;
+    cursor: pointer;
+}
+
+    .variable-tag:hover {
+        background: #d3b279;
+    }
+
+.backend-info {
+    margin-top: 10px;
+    padding: 10px;
+    background: #f7ebd0;
+    border: 1px solid #d3b279;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+    .backend-info.ollama {
+        background: #f7ebd0;
+        border-color: #ac8651;
+    }
+
+    .backend-info.huggingface {
+        background: #f7ebd0;
+        border-color: #d3b279;
+    }
+
+.model-selector {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+/* ==========================================================================
+   Modals
+   ========================================================================== */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(155, 60, 36, 0.7);
+    backdrop-filter: blur(5px);
+}
+
+.modal-content {
+    background: #cac5b6;
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 20px 40px rgba(155, 60, 36, 0.4);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.close {
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #646450;
+}
+
+    .close:hover {
+        color: #9b3c24;
+    }
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+    .form-group label {
+        display: block;
+        margin-bottom: 5px;
+        font-weight: 500;
+        color: #646450;
+    }
+
+/* ==========================================================================
+   Animations and Effects
+   ========================================================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+    .loading::after {
+        content: '...';
+        animation: dots 1.5s infinite;
+    }
+
+@keyframes dots {
+    0%, 20% {
+        color: rgba(0,0,0,0);
+        text-shadow: .25em 0 0 rgba(0,0,0,0), .5em 0 0 rgba(0,0,0,0);
+    }
+
+    40% {
+        color: #666;
+        text-shadow: .25em 0 0 rgba(0,0,0,0), .5em 0 0 rgba(0,0,0,0);
+    }
+
+    60% {
+        text-shadow: .25em 0 0 #666, .5em 0 0 rgba(0,0,0,0);
+    }
+
+    80%, 100% {
+        text-shadow: .25em 0 0 #666, .5em 0 0 #666;
+    }
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+
+@media (max-width: 768px) {
+    body.has-sidebar {
+        padding: 10px;
+    }
+
+    .container {
+        padding: 20px;
+        margin: 10px;
+    }
+
+    .header h1 {
+        font-size: 2rem;
+    }
+
+    .main-content {
+        flex-direction: column;
+        padding: 10px;
+    }
+
+    .sidebar {
+        width: 100%;
+        order: 2;
+    }
+
+    .game-area {
+        order: 1;
+    }
+
+    .setting-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .setting-control {
+        width: 100%;
+        min-width: auto;
+    }
+
+    .actions, .player-actions {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    .dice-controls {
+        justify-content: center;
+    }
+
+    .model-selector {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .quick-actions {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .header.game-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .header-actions {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+
+@media print {
+    body {
+        background: white;
+    }
+
+    .container {
+        box-shadow: none;
+        background: white;
+    }
+
+    .btn, .nav-tab {
+        display: none;
+    }
+
+    .sidebar {
+        display: none;
+    }
+}

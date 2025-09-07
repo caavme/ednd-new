@@ -1,0 +1,20 @@
+[
+  {
+    "id": "715eb87f-4b3d-4ddb-9734-c710055e1c26",
+    "campaign_id": "system",
+    "player_id": "demo_player",
+    "action": "update_settings",
+    "timestamp": "2025-09-07T06:09:04.947879",
+    "details": {
+      "settings_changed": [
+        "ai",
+        "game",
+        "multiplayer",
+        "content",
+        "ui"
+      ]
+    },
+    "scene_id": null,
+    "character_id": null
+  }
+]

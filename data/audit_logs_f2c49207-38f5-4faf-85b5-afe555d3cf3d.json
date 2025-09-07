@@ -1,0 +1,14 @@
+[
+  {
+    "id": "9c21c733-c630-483c-bb77-00623f3b0568",
+    "campaign_id": "f2c49207-38f5-4faf-85b5-afe555d3cf3d",
+    "player_id": "demo_player",
+    "action": "create_campaign",
+    "timestamp": "2025-09-07T03:39:35.194200",
+    "details": {
+      "name": "test"
+    },
+    "scene_id": null,
+    "character_id": null
+  }
+]

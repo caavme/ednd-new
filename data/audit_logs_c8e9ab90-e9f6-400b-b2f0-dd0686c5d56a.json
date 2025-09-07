@@ -1,0 +1,55 @@
+[
+  {
+    "id": "e50d8e2d-a24a-4891-95f2-2fa3a00372ea",
+    "campaign_id": "c8e9ab90-e9f6-400b-b2f0-dd0686c5d56a",
+    "player_id": "demo_player",
+    "action": "create_campaign",
+    "timestamp": "2025-09-07T06:34:01.996918",
+    "details": {
+      "name": "test"
+    },
+    "scene_id": null,
+    "character_id": null
+  },
+  {
+    "id": "f1faac71-32a5-400d-a310-7c5630836ede",
+    "campaign_id": "c8e9ab90-e9f6-400b-b2f0-dd0686c5d56a",
+    "player_id": "demo_player",
+    "action": "create_character",
+    "timestamp": "2025-09-07T06:34:08.562839",
+    "details": {
+      "name": "test",
+      "character_id": "7e1f49e3-4b36-4bda-9a65-7f28849c800c"
+    },
+    "scene_id": null,
+    "character_id": null
+  },
+  {
+    "id": "352463ce-25a1-4b06-9d37-a50b31e4753b",
+    "campaign_id": "c8e9ab90-e9f6-400b-b2f0-dd0686c5d56a",
+    "player_id": "demo_player",
+    "action": "create_scene",
+    "timestamp": "2025-09-07T06:34:10.460377",
+    "details": {
+      "name": "Main Adventure",
+      "scene_id": "92ae9242-dd55-4506-a6d6-aa4000a92b59",
+      "scene_type": "exploration"
+    },
+    "scene_id": null,
+    "character_id": null
+  },
+  {
+    "id": "aab4f9f7-ade9-4218-abf5-847af767b479",
+    "campaign_id": "c8e9ab90-e9f6-400b-b2f0-dd0686c5d56a",
+    "player_id": "demo_player",
+    "action": "create_scene",
+    "timestamp": "2025-09-07T06:34:27.103793",
+    "details": {
+      "name": "Main Adventure",
+      "scene_id": "744f6739-695e-45ad-8e52-b1f593ac24ce",
+      "scene_type": "exploration"
+    },
+    "scene_id": null,
+    "character_id": null
+  }
+]
